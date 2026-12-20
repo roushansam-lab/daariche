@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: #0C0B0A;
+  color: #D6CFC3;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.arch-grid {
+  background-image:
+    linear-gradient(rgba(201, 169, 110, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 169, 110, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.luxury-card {
+  background: linear-gradient(180deg, rgba(26, 24, 21, 0.92) 0%, rgba(18, 17, 15, 0.96) 100%);
+  border: 1px solid rgba(201, 169, 110, 0.16);
+  transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.luxury-card:hover {
+  border-color: rgba(201, 169, 110, 0.52);
+  box-shadow: 0 20px 50px -24px rgba(201, 169, 110, 0.22);
+}
+
+.btn-luxury {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-luxury::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-luxury:hover::after {
+  transform: translateX(120%) skewX(-20deg);
+}
+
+:focus-visible {
+  outline: 2px solid #C9A96E;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
